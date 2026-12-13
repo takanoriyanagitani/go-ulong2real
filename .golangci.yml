@@ -1,0 +1,60 @@
+version: "2"
+
+linters:
+
+  default: all
+
+  disable:
+    - wsl
+    - wsl_v5
+    - gomodguard
+    - exhaustruct
+    - nlreturn
+    - ireturn
+    - nonamedreturns
+
+    - revive
+    - mnd
+
+  settings:
+
+    depguard:
+      rules:
+        main:
+          files:
+            - $all
+          allow:
+            - $gostd
+            - github.com/tetratelabs/wazero
+            - github.com/tetratelabs/wazero/api
+            - github.com/takanoriyanagitani/go-ulong2real
+          deny:
+            - pkg: unsafe
+
+    nolintlint:
+      require-specific: true
+      require-explanation: true
+      allow-unused: false
+      allow-no-explanation:
+        - funlen
+        - gocognit
+        - cyclop
+        - gosec
+        - wrapcheck
+        - errcheck
+        - gochecknoglobals
+
+    govet:
+      enable-all: true
+      disable:
+      - fieldalignment
+
+    staticcheck:
+      checks:
+      - all
+      - -ST1023
+      - -QF1011
+      - -ST1017
+      - -QF1008
+
+      - -ST1000
